@@ -54,3 +54,19 @@ Now we can parse the allow R to parse arguments after which we can retrieve the 
    # if you prefer, you can simply get a named list of the arguments
    X$get_all()
 ```
+
+#### Get help
+
+If the caller includes the argument `--help` or `-h` then help is invoked.  One can optionally `quit` and pass it arguments.
+
+```r
+
+args <- c("/Library/Frameworks/R.framework/Resources/bin/exec/R", "--slave", 
+      "--no-restore", "--vanilla", "--file /Users/Shared/code/R/test-scripts/commandArgs.Rscript", 
+      "--args", "--bob", "--no-bob" , "--zip ", "itty", "doodah", "--help")
+
+# if --help or -h is in the argument list then this will print help and continue running
+X$parse_arguments()
+# but this will print help and then quit.  save and status are arguments passed to quit()
+X$parse_arguments(quit_if_help = TRUE, save = "no", status = 0)
+```
