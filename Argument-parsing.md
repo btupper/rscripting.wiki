@@ -18,14 +18,14 @@ At the heart of this package's argument parsing facility are the `CommandArgs` a
    # The first argument is the name and while flag is the pattern we use to locate the argument.
    # logical arguments (flags?) can have type logical, set_true, or set_false
    # NOTE bob and nobob have opposing logic
-   X$add_argument("bob", flag = "--bob", type = "set_true", default = FALSE)
-   X$add_argument("nobob", flag = "--no-bob", type = "set_false", default = TRUE)
+   X$add_argument("bob", flag = "bob", type = "set_true", default = FALSE)
+   X$add_argument("nobob", flag = "no-bob", type = "set_false", default = TRUE)
    # this argument specifies a numeric type, a default and an action (more on that later)
    # NOTE that our example arguments do not specify the value of this argument so the default value is used.
-   X$add_argument("dog", flag = "--dog", type = "numeric", default = 3, 
+   X$add_argument("dog", flag = "dog", type = "numeric", default = 3, 
       required = FALSE, action = 'squareDog')
    # finally we can have multi-element arguments, predefined choices
-   X$add_argument("zip", flag = "--zip", type = "character", narg = 2, 
+   X$add_argument("zip", flag = "zip", type = "character", narg = 2, 
       choices = c("itty", "bitty", "doodah", "boom"), default = "boom")
 ```
 
